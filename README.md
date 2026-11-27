@@ -1,27 +1,14 @@
 <h1>Microsoft Entra ID – Privileged Account Audit</h1>
 
- </h2>
-
 <h2>IAM Portfolio Project | Microsoft Entra ID | PowerShell | Microsoft Graph | Identity Governance</h2>
-
-<h2>Description</h2>
-A hands-on Identity and Access Management (IAM) project focused on privileged account auditing and identity governance within Microsoft Entra ID.
-The project uses PowerShell and the Microsoft Graph SDK to retrieve directory role assignments, identify privileged accounts, flag accounts requiring further review and generate an exportable CSV audit report.</p>
-
 
 <h2>Project Overview</h2>
 
 <p>
-This project simulates an Identity and Access Management environment within a Microsoft Entra ID tenant. </p>
+A practical Identity and Access Management (IAM) project focused on auditing privileged directory role assignments within Microsoft Entra ID. </p>
 
 <p>
-The objective was to build a PowerShell solution to help identify users with administrative directory roles and provide visibility into privileged access across the tenant.</p>
-
-<p>
-Using Microsoft Graph PowerShell, the script retrieves directory role assignments, matches them against user information and applies basic checks to identify accounts requiring further investigation.</p>
-
-<p>
-The resulting audit report provides a central view of assigned roles, account status and potential access risks.</p>
+The project uses PowerShell and the Microsoft Graph PowerShell SDK to retrieve directory role assignments, identify privileged user accounts, apply basic risk indicators and generate a CSV audit report.</p>
 
 **Project Objectives:**
 
@@ -35,7 +22,7 @@ The resulting audit report provides a central view of assigned roles, account st
 <h2>Architecture</h2>
 
 <p>
-The following diagram illustrates the relationship between Microsoft Entra ID, Microsoft Graph, PowerShell automation and the resulting audit report.</p>
+The following diagram illustrates the audit workflow, from Microsoft Entra ID data retrieval through to CSV reporting.</p>
 
 <br />
 
@@ -43,9 +30,9 @@ The following diagram illustrates the relationship between Microsoft Entra ID, M
 <br />
 
 
-**Architecture overview:**
+**Architecture Workflow:**
 
-1. Microsoft Entra ID stores the test identities, security groups and directory role assignments.<br>
+1. Microsoft Entra ID stores user identities and directory role assignments.<br>
 2. Microsoft Graph provides access to directory information through API requests.<br>
 3. PowerShell and the Microsoft Graph SDK retrieve and process the identity information.<br>
 4. The audit script identifies privileged user assignments and applies basic review flags.<br>
