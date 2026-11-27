@@ -1,43 +1,35 @@
-<h1>Microsoft Entra ID – Privileged Account Audit</h1>
+# Microsoft Entra ID – Privileged Account Audit
 
-<h2>IAM Portfolio Project | Microsoft Entra ID | PowerShell | Microsoft Graph | Identity Governance</h2>
+**IAM Portfolio Project | Microsoft Entra ID | PowerShell | Microsoft Graph**
 
-<h2>Project Overview</h2>
+## Project Overview
 
-<p>
-A practical Identity and Access Management (IAM) project focused on auditing privileged directory role assignments within Microsoft Entra ID. </p>
+A practical Identity and Access Management (IAM) project focused on auditing privileged directory role assignments within Microsoft Entra ID.
 
-<p>
-The project uses PowerShell and the Microsoft Graph PowerShell SDK to retrieve directory role assignments, identify privileged user accounts, apply basic risk indicators and generate a CSV audit report.</p>
+The project uses PowerShell and the Microsoft Graph PowerShell SDK to retrieve directory role assignments, identify privileged user accounts, apply basic risk indicators and generate a CSV audit report.
 
-**Project Objectives:**
+### Objectives
 
-- Retrieve Microsoft Entra ID directory role assignments.<br>
-- Identify users holding privileged administrative roles.<br>
-- Flag Global Administrator assignments for review.<br>
-- Identify guest accounts with privileged access.<br>
-- Identify disabled accounts retaining directory role assignments.<br>
-- Export audit findings into a structured CSV report.<br>
+- Retrieve Microsoft Entra ID directory role assignments.
+- Identify users holding administrative directory roles.
+- Flag Global Administrator assignments for review.
+- Identify guest accounts with privileged access.
+- Identify disabled accounts retaining directory role assignments.
+- Export audit findings into a structured CSV report.
 
-<h2>Architecture</h2>
+## Architecture
 
-<p>
-The following diagram illustrates the audit workflow, from Microsoft Entra ID data retrieval through to CSV reporting.</p>
+The following diagram illustrates the audit workflow, from Microsoft Entra ID data retrieval through to CSV reporting.
 
-<br />
+![Privileged Account Audit Architecture](Screenshots/architecture-diagram.png)
 
-**Insert Architecture Draw.io Diagram Here**
-<br />
+### Architecture workflow
 
-
-**Architecture Workflow:**
-
-1. Microsoft Entra ID stores user identities and directory role assignments.<br>
-2. Microsoft Graph provides access to directory information through API requests.<br>
-3. PowerShell and the Microsoft Graph SDK retrieve and process the identity information.<br>
-4. The audit script identifies privileged user assignments and applies basic review flags.<br>
-5. Findings are exported into a CSV report for further analysis.<br>
-
+1. Microsoft Entra ID stores user identities and directory role assignments.
+2. Microsoft Graph provides read access to directory information.
+3. PowerShell retrieves and processes the identity data.
+4. The audit script matches direct role assignments against user accounts.
+5. The results are assessed and exported into a CSV report.
 
 ## Technologies Used
 
@@ -46,188 +38,165 @@ The following diagram illustrates the audit workflow, from Microsoft Entra ID da
 | Microsoft Entra ID | Identity and access management |
 | PowerShell 7 | Scripting and automation |
 | Microsoft Graph API | Directory data retrieval |
-| Microsoft Graph PowerShell SDK | PowerShell integration with Graph |
+| Microsoft Graph PowerShell SDK | Graph integration |
 | Visual Studio Code | Script development |
 | Microsoft Excel | Audit report review |
 | GitHub | Source control and documentation |
 
+## Lab Environment
 
-<h2>Lab Environment</h2>
+The project was developed in a Microsoft Entra ID test tenant using test identities and departmental security groups.
 
-<p>
-The lab uses a Microsoft Entra ID tenant containing fictional test identities and departmental security groups.</p>
-
-**Test identities:**
-
-- IT and Systems Administration<br>
-- Finance<br>
-- Human Resources<br>
-- Security<br>
-- Administrative accounts<br>
-
-
-## Security groups
-
-<p>
-Existing departmental security groups were used to organise identities:</p>
-
+### Security Groups
 
 | Security Group | Purpose |
 |---|---|
-| SG-IT-Users | IT department|
+| SG-IT-Users | IT department |
 | SG-Finance-Users | Finance department |
-| SG-HR-Users | HR department |
+| SG-HR-Users | Human Resources |
 | SG-IAM-Administrators | IAM administration |
 | SG-Contractors | Contractor accounts |
 | SG-Access-Review-Test | Access review testing |
 
-<p>
-These groups provide context for the test environment and its identity structure.</p>
+These groups provide context for the lab environment. Group membership is not currently evaluated by the audit script.
 
+## Project Implementation
 
-<h2>Project Implementation</h2>
+### 1. Privileged Account Auditing
 
-**1. Privileged Account Auditing**
+**Script:** `Scripts/EntraIDPrivilegedAccountAudit.ps1`
 
-<p>Script: EntraIDPrivilegedAccountAudit.ps1</p>
+The script uses Microsoft Graph PowerShell to retrieve directory role definitions, direct role assignments and user information.
 
-<p>The main part of the project focuses on identifying users with assigned administrative directory roles.</p>
+It then matches assigned principals against user accounts and applies basic review indicators.
 
-<p>Using Microsoft Graph PowerShell, the script retrieves directory role definitions, role assignments and user information before matching the records together.</p>
+**The script performs the following tasks:**
 
-<p>The script performs the following checks:</p>
-- Retrieves directory role definitions.<br>
-- Retrieves direct directory role assignments.<br>
-- Matches assigned principals against Entra ID user accounts.<br>
-- Identifies users holding administrative roles.<br>
-- Flags Global Administrator assignments.<br>
-- Identifies guest accounts with privileged access.<br>
-- Identifies disabled accounts retaining directory role assignments.<br>
-- Exports the results into a CSV report.<br>
-<br />
-<p>Key Microsoft Graph commands used:</p>
+- Retrieves directory role definitions.
+- Retrieves direct directory role assignments.
+- Matches role assignments against Entra ID user accounts.
+- Identifies Global Administrator assignments.
+- Flags guest accounts with privileged access.
+- Flags disabled accounts retaining directory role assignments.
+- Exports the findings into a CSV report.
 
-| Command | Purpose |
-|---|---|
-| Connect-MgGraph | Connect to Microsoft Graph|
-| Get-MgRoleManagementDirectoryRoleDefinition | Retrieve directory role definitions |
-| Get-MgRoleManagementDirectoryRoleAssignment | Retrieve directory role assignments |
-| Get-MgUser | Retrieve Entra ID user information |
-| Export-Csv | Export audit findings|
+### 2. Audit Risk Indicators
 
-
-**2. Audit Risk Flags**
-
-<p>The script applies basic checks to highlight assignments that may require further investigation.</p>
-
-| **Scenario** | **Risk classification** | **Audit finding** |
+| Scenario | Risk classification | Audit finding |
 |---|---|---|
-| Global Administrator | High | Review privileged access |
-| Guest account with a directory role | High | Review external privileged access |
-| Disabled account retaining a role | High | Review account lifecycle |
+| Global Administrator | High | Privileged access requires review |
+| Guest account with a directory role | High | External privileged access requires review |
+| Disabled account retaining a role | High | Account lifecycle requires review |
 | Other directory role assignments | Review | Validate business requirements |
 
-<p>These classifications are intended to support manual access reviews. They do not establish that an account is compromised or that an assignment is inappropriate.</p>
+These are basic audit indicators, not confirmed security incidents or proof that an assignment is inappropriate. Findings require manual validation.
 
+### 3. Microsoft Graph Permissions
 
-<h2>Audit Results</h2>
+The script uses the following delegated Microsoft Graph permissions:
 
-<p>The completed PowerShell script successfully retrieved directory role assignments from the test tenant and exported the findings into PrivilegedAccountAudit.csv.</p>
+- `RoleManagement.Read.Directory`
+- `User.Read.All`
 
-<p>The exported report contained four direct user role assignments.</p>
+Administrator consent may be required depending on tenant configuration.
 
-| **Assigned role** | **Risk flag** |
+## Audit Results
+
+The completed audit retrieved four direct user directory role assignments from the test tenant.
+
+| Assigned role | Risk classification |
 |---|---|
 | Global Administrator | High |
 | Privileged Role Administrator | Review |
 | Exchange Administrator | Review |
 | Helpdesk Administrator | Review |
 
-<p>The Global Administrator assignment was automatically flagged as High, while the remaining assignments were marked for further review.</p>
+The findings were exported into a CSV report for further review.
 
-<p>The report also captured account status, user type, principal identifiers, role definition identifiers and directory scope.</p>
+**[View the sanitised sample audit report](Reports/PrivilegedAccountAudit_Sanitised.csv)**
 
+## Screenshots and Implementation Evidence
 
-**Audit Report** 
-<p>The generated CSV provides an exportable record of the identified privileged accounts.</p>
-<p>PrivilegedAccountAudit.csv</p>
+The following screenshots document the lab configuration and audit execution.
 
+### 1. Microsoft Entra ID Users
 
+Test user accounts configured within the Entra ID environment.
 
-<h2>Screenshots and Implementation Evidence</h2>
+![Entra ID Users](Screenshots/01-entra-users.png)
 
-<p>The following screenshots document the configuration and testing carried out during the project.</p>
+### 2. Security Groups
 
-**1. Microsoft Entra ID Environment**
-<p>Test user accounts within the Entra ID tenant.</p>
+Departmental and IAM security groups configured in the test tenant.
 
-**2. Security Groupst**
-<p>Existing departmental and IAM security groups.</p>
+![Security Groups](Screenshots/02-security-groups.png)
 
-**3. Group Membership**
-<p>User membership within departmental security groups.</p>
+### 3. Group Membership
 
-**4. Directory Role Assignments**
-<p>Administrative roles assigned to test identities.</p>
+Example user memberships within the departmental security groups.
 
-**5. PowerShell Audit Execution**
-<p>Execution of the privileged account audit using Microsoft Graph PowerShell.</p>
+![Group Membership](Screenshots/03-group-membership.png)
 
-**6. CSV Audit Report**
-<p>Exported privileged account audit results.</p>
+### 4. Directory Role Assignments
 
+Administrative directory roles assigned to test identities.
 
-<h2>Microsoft Graph Permissions</h2>
-<p>The audit script uses delegated Microsoft Graph permissions: </p>
-- RoleManagement.Read.Directory<br>
-- User.Read.All<br>
-<p>Administrator consent may be required depending on tenant configuration.</p>
+![Directory Role Assignments](Screenshots/04-directory-role-assignments.png)
 
+### 5. PowerShell Audit Execution
 
-<h2>Security Considerations</h2>
+Execution of the privileged account audit using Microsoft Graph PowerShell.
 
-<p>The project follows a read-only approach for the privileged account audit.</p>
-<p>The audit script retrieves directory information and generates findings without automatically modifying or removing user accounts or administrative roles.</p>
-<p>All testing should be conducted within a dedicated lab tenant using fictional identities.</p>
+![PowerShell Audit Execution](Screenshots/05-powershell-audit.png)
 
+### 6. CSV Audit Report
 
-<h2>Limitations and Future Improvements</h2>
+The exported audit findings, showing role assignments and risk indicators.
 
-<p>The current implementation focuses on direct user directory role assignments.</p>
-<p>The audit does not currently cover:</p>
-- Group-based privileged role assignments and nested group membership.<br>
-- Service principal administrative role assignments.<br>
-- PIM eligible and active assignment reporting.<br>
-- MFA registration or Conditional Access compliance.<br>
-- Automated remediation or privileged role removal.<br>
-- Validation of business approvals for administrative access.<br>
+![CSV Audit Report](Screenshots/06-audit-csv.png)
 
-<br>
+## Security Considerations
 
-**Potential future improvements**
-- Extend reporting to include PIM eligible assignments.<br>
-- Add inactive privileged account detection.<br>
-- Review MFA registration for privileged users.<br>
-- Expand group-based privileged access reporting.<br>
-- Introduce Joiner, Mover and Leaver automation.<br>
-- Improve reporting with additional risk indicators and remediation recommendations.<br>
+- The audit uses a read-only approach and does not automatically modify user accounts or directory role assignments.
+- The script does not contain hardcoded credentials or access tokens.
+- Public sample data should use fictional identities and sanitised identifiers.
+- Testing should be conducted in a dedicated lab tenant.
 
+## Limitations and Future Improvements
 
-<h2>Key Learning Outcomes</h2>
+The current implementation focuses on **direct user directory role assignments**.
 
-<p>This project provided practical experience with:</p>
-- Microsoft Entra ID administration.<br>
-- Microsoft Graph PowerShell SDK.<br>
-- Retrieving directory role assignments.<br>
-- Understanding privileged access and administrative roles.<br>
-- Applying basic IAM audit checks.<br>
-- PowerShell variables, loops, filtering and conditional statements.<br>
-- Exporting structured identity information into CSV.<br>
-- Documenting audit findings and identifying areas requiring further investigation.<br>
-<br>
-<p>It also reinforced the importance of regularly reviewing privileged access and validating whether administrative permissions remain appropriate for an individual's responsibilities.</p>
-<br>
+It does not currently cover:
+
+- Group-based privileged role assignments or nested group membership.
+- Service principal administrative role assignments.
+- Privileged Identity Management (PIM) eligible or active assignment reporting.
+- MFA registration or Conditional Access compliance.
+- Automated remediation or privileged role removal.
+- Validation of business approvals for administrative access.
+
+### Potential Future Improvements
+
+- Extend reporting to include PIM eligible and active assignments.
+- Add inactive privileged account detection.
+- Review MFA registration for privileged users.
+- Expand group-based privileged access reporting.
+- Introduce Joiner, Mover and Leaver automation.
+- Improve risk indicators and remediation recommendations.
+
+## Key Learning Outcomes
+
+This project provided practical experience with:
+
+- Microsoft Entra ID administration.
+- Microsoft Graph PowerShell SDK.
+- Retrieving and analysing directory role assignments.
+- Understanding privileged access and administrative roles.
+- Applying basic IAM audit checks.
+- PowerShell variables, loops, filtering and conditional statements.
+- Exporting structured identity information into CSV.
+- Documenting audit findings and identifying areas requiring further investigation.
 
 **Author:** Steven Campbell
-<br />
+
 **Focus:** Identity and Access Management | Microsoft Entra ID | PowerShell | Identity Governance
