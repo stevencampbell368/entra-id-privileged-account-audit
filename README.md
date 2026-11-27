@@ -21,7 +21,7 @@ The project uses PowerShell and the Microsoft Graph PowerShell SDK to retrieve d
 
 The following diagram illustrates the audit workflow, from Microsoft Entra ID data retrieval through to CSV reporting.
 
-![Privileged Account Audit Architecture](Screenshots/architecture-diagram.png)
+![Privileged Account Audit Architecture](diagrams/architecture.png)
 
 ### Architecture workflow
 
