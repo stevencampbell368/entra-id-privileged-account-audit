@@ -102,7 +102,7 @@ Administrator consent may be required depending on tenant configuration.
 
 ## Audit Results
 
-The completed audit retrieved four direct user directory role assignments from the test tenant.
+The completed audit retrieved four direct user directory role assignments from the Microsoft Entra ID test tenant.
 
 | Assigned role | Risk classification |
 |---|---|
@@ -112,6 +112,15 @@ The completed audit retrieved four direct user directory role assignments from t
 | Helpdesk Administrator | Review |
 
 The findings were exported into a CSV report for further review.
+
+The report captures the following information:
+
+- **AuditDate:** Date and time the audit was executed.
+- **AuditorName:** Display name of the authenticated Microsoft Graph user running the audit.
+- **AuditorUPN:** User principal name of the authenticated auditor.
+- **Account details:** User name, email address, account type and enabled status.
+- **Role information:** Assigned directory role and associated assignment identifiers.
+- **Risk classification:** Audit indicators and findings requiring further investigation.
 
 **[View the sanitised sample audit report](Reports/PrivilegedAccountAudit_Sanitised.csv)**
 
