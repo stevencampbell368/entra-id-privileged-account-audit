@@ -64,7 +64,7 @@ These groups provide context for the lab environment. Group membership is not cu
 
 ### 1. Privileged Account Auditing
 
-**Script:** `Scripts/EntraIDPrivilegedAccountAudit.ps1`
+**Script:** `Scripts/EntraIDPrivilegedAccountAudit_v2.1.ps1`
 
 The script uses Microsoft Graph PowerShell to retrieve directory role definitions, direct role assignments and user information.
 
