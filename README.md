@@ -166,7 +166,7 @@ The exported audit findings, showing role assignments and risk indicators.
 
 ## Security Considerations
 
-- The audit uses a read-only approach and does not automatically modify user accounts or directory role assignments.
+- Auditor attribution records the authenticated Microsoft Graph account used during execution; it is not a tamper-proof audit log.
 - The script does not contain hardcoded credentials or access tokens.
 - Public sample data should use fictional identities and sanitised identifiers.
 - Testing should be conducted in a dedicated lab tenant.
